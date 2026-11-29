@@ -1,0 +1,15 @@
+# Віртуальне середовище
+.venv/
+
+# Кеш Python
+__pycache__/
+*.pyc
+
+# Кеш pytest
+.pytest_cache/
+
+# Файли налаштувань VS Code
+.vscode/
+
+# Файли зі змінними середовища
+.env
