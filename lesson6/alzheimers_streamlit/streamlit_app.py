@@ -81,9 +81,9 @@ if page == "Огляд":
 
     left, right = st.columns(2)
     left.metric("Усього пацієнтів:", filtered_df.shape[0])
-    left.metric("Середній BMI:", avg_bmi(filtered_df['BMI']).round(1))
-        
-    right.metric("Середній вік:", avg_age(filtered_df['Age']).round(0))
+    left.metric("Середній BMI:", round(avg_bmi(filtered_df['BMI']), 1))
+
+    right.metric("Середній вік:", round(avg_age(filtered_df['Age']), 0))
     right.metric("Кількість із діагнозом:", filtered_df[filtered_df['Diagnosis'] == 1].shape[0])
 
     # Діаграма розподілу пацієнтів за діагнозом
@@ -144,8 +144,8 @@ elif page == "Аналітика":
     fig_age.update_traces(width=0.3)
 
     left.plotly_chart(fig_age, use_container_width=True)
-    left.metric("Середній вік без діагнозу", avg_age_0.round(1))
-    left.metric("Середній вік із діагнозом", avg_age_1.round(1))
+    left.metric("Середній вік без діагнозу", round(avg_age_0, 1))
+    left.metric("Середній вік із діагнозом", round(avg_age_1, 1))
 
     # Середній BMI за групами діагнозу
     avg_bmi_0 = avg_bmi(group_0['BMI'])
@@ -166,8 +166,8 @@ elif page == "Аналітика":
     fig_bmi.update_traces(width=0.3)
 
     right.plotly_chart(fig_bmi, use_container_width=True)
-    right.metric("Середній BMI без діагнозу", avg_bmi_0.round(1))
-    right.metric("Середній BMI із діагнозом", avg_bmi_1.round(1))
+    right.metric("Середній BMI без діагнозу", round(avg_bmi_0, 1))
+    right.metric("Середній BMI із діагнозом", round(avg_bmi_1, 1))
 
 elif page == "Калькулятор":
     st.subheader("Калькулятор показників")
