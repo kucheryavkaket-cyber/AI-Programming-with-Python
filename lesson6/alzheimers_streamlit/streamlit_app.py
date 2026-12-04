@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.express as px
 from app.services import avg_age, avg_bmi,check_age
 from app.exceptions import InvalidAgeError
+from app.data_loader import load_data
 
 st.set_page_config(
     page_title="Alzheimer's Disease Dashboard",
@@ -22,19 +23,20 @@ st.info(
 )
 
 
-
-from app.data_loader import load_data
-
 # Завантаження даних
-df = load_data()
-if df is None:
-    st.error("Не вдалося завантажити файл із даними. Перевірте наявність CSV-файлу.")
+try:
+    df = load_data()
+except FileNotFoundError as error:
+    st.error(f"Не вдалося завантажити файл із даними. {error}")
     st.stop()
+
+# Перевірка віку
 try:
     check_age(df["Age"])
 except InvalidAgeError as e:
     st.error(f"Помилка перевірки віку: {e}")
     st.stop()
+
 
 # Бічне меню
 st.sidebar.title("Навігація")
@@ -74,17 +76,17 @@ if filtered_df.empty:
 if page == "Огляд":
 
     st.subheader("Інформація про набір даних")
-    st.write("Кількість записів:", df.shape[0])
-    st.write("Кількість показників:", df.shape[1])
+    st.write("Кількість записів", df.shape[0])
+    st.write("Кількість показників", df.shape[1])
 
     st.subheader("Загальний огляд")
 
     left, right = st.columns(2)
-    left.metric("Усього пацієнтів:", filtered_df.shape[0])
-    left.metric("Середній BMI:", round(avg_bmi(filtered_df['BMI']), 1))
+    left.metric("Усього пацієнтів", filtered_df.shape[0])
+    left.metric("Середній BMI", round(avg_bmi(filtered_df['BMI']), 1))
 
-    right.metric("Середній вік:", round(avg_age(filtered_df['Age']), 0))
-    right.metric("Кількість із діагнозом:", filtered_df[filtered_df['Diagnosis'] == 1].shape[0])
+    right.metric("Середній вік", int(round(avg_age(filtered_df['Age']))))
+    right.metric("Кількість із діагнозом", filtered_df[filtered_df['Diagnosis'] == 1].shape[0])
 
     # Діаграма розподілу пацієнтів за діагнозом
     count_0 = filtered_df[filtered_df['Diagnosis'] == 0].shape[0]
@@ -189,12 +191,12 @@ elif page == "Калькулятор":
     if st.button("Розрахувати"):
 
         smoking_value = 1 if smoking == "Так" else 0
-        filtered_df = df[
+        similar_df = df[
             (df["Age"].between(age - 5, age + 5)) &
             (df["Smoking"] == smoking_value)
         ]
         total = filtered_df.shape[0]
-        diagnosis_count = filtered_df[filtered_df["Diagnosis"] == 1].shape[0]
+        diagnosis_count = similar_df[similar_df["Diagnosis"] == 1].shape[0]
         if total > 0:
             percentage = diagnosis_count / total * 100
         else:

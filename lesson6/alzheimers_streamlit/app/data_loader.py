@@ -5,6 +5,7 @@ def load_data():
     try:
         df = pd.read_csv(DATA_FILE)
         return df
-    except FileNotFoundError:
-        print("Помилка: файл з даними не знайдено.")
-        return None
+    except FileNotFoundError as error:
+        raise FileNotFoundError(
+            f"Файл із даними не знайдено: {DATA_FILE}"
+        ) from error
