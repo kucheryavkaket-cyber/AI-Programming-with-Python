@@ -1,0 +1,35 @@
+ Схема бази даних:
+Alzheimer's Disease: Risk Factors Analysis
+
+Що зберігає база:
+База зберігає синтетично створені навчальні дані про пацієнтів, їхні 
+показники здоров'я та фактори способу життя для аналізу можливих факторів ризику 
+хвороби Альцгеймера. Дані не є реальними медичними записами.
+
+Таблиця 1: patients
+    стовпець          тип        правила
+    PatientID         INTEGER    PRIMARY KEY
+    Age               INTEGER    NOT NULL
+    Gender            INTEGER    NOT NULL
+    Diagnosis         INTEGER    NOT NULL
+
+Таблиця 2: health_metrics
+    стовпець          тип        правила
+    PatientID         INTEGER    PRIMARY KEY, FOREIGN KEY → patients(PatientID)
+    BMI               REAL       NOT NULL
+    MMSE              REAL       NOT NULL
+
+Таблиця 3: lifestyle
+    стовпець          тип        правила
+    PatientID         INTEGER    PRIMARY KEY, FOREIGN KEY → patients(PatientID)
+    Smoking           INTEGER    NOT NULL
+    PhysicalActivity  INTEGER    NOT NULL
+    SleepQuality      INTEGER    NOT NULL
+
+Зв'язки:
+    health_metrics.PatientID → patients.PatientID
+    lifestyle.PatientID → patients.PatientID
+
+Тип зв'язків:
+    Один до одного (1:1): один пацієнт має один запис
+    показників здоров'я та один запис способу життя.
