@@ -80,5 +80,5 @@
     JOIN health_metrics h
     ON l.PatientID = h.PatientID
     GROUP BY l.Smoking
-    HAVING avg_bmi > 25;
+    HAVING avg_bmi > 27.3;
 

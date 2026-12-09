@@ -1,15 +1,16 @@
 import pandas as pd
 import sqlite3 as sql
 from pathlib import Path
+from contextlib import closing
 
 BASE_DIR = Path(__file__).resolve().parent
 
-DB_PATH = BASE_DIR / "database" / "my_app.db"
+DB_PATH = BASE_DIR / "my_app.db"
 
-with sql.connect(DB_PATH) as conn:
-        df = pd.read_sql_query(
+with closing(sql.connect(DB_PATH)) as conn:
+    df = pd.read_sql_query(
         """
-        SELECT PatientID, Age, Gender 
+        SELECT PatientID, Age, Gender
         FROM patients
         WHERE Age > ?
         """,
@@ -17,7 +18,7 @@ with sql.connect(DB_PATH) as conn:
         params=(75,)
     )
 
-        df2= pd.read_sql_query(
+    df2 = pd.read_sql_query(
         """
         SELECT PatientID, BMI, MMSE
         FROM health_metrics
@@ -28,7 +29,6 @@ with sql.connect(DB_PATH) as conn:
         conn,
         params=(25,)
     )
+
 print(df)
 print(df2)
-
-

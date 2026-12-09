@@ -10,8 +10,12 @@ Alzheimer's Disease: Risk Factors Analysis
     стовпець          тип        правила
     PatientID         INTEGER    PRIMARY KEY
     Age               INTEGER    NOT NULL
-    Gender            INTEGER    NOT NULL
-    Diagnosis         INTEGER    NOT NULL
+    Gender            INTEGER    NOT NULL, CHECK (Gender IN (0, 1))
+    Diagnosis         INTEGER    NOT NULL, CHECK (Diagnosis IN (0, 1))
+
+Кодування значень:
+Gender: 0 - жінка, 1 - чоловік.
+Diagnosis: 0 - діагноз відсутній, 1 - діагноз наявний.
 
 Таблиця 2: health_metrics
     стовпець          тип        правила
@@ -22,9 +26,12 @@ Alzheimer's Disease: Risk Factors Analysis
 Таблиця 3: lifestyle
     стовпець          тип        правила
     PatientID         INTEGER    PRIMARY KEY, FOREIGN KEY → patients(PatientID)
-    Smoking           INTEGER    NOT NULL
+    Smoking           INTEGER    NOT NULL, CHECK (Smoking IN (0, 1))
     PhysicalActivity  INTEGER    NOT NULL
     SleepQuality      INTEGER    NOT NULL
+
+Кодування значень:
+Smoking: 0 - не курить, 1 - курить.
 
 Зв'язки:
     health_metrics.PatientID → patients.PatientID
@@ -33,3 +40,7 @@ Alzheimer's Disease: Risk Factors Analysis
 Тип зв'язків:
     Один до одного (1:1): один пацієнт має один запис
     показників здоров'я та один запис способу життя.
+
+Обмеження CHECK
+    Для стовпців Gender, Diagnosis і Smoking встановлено обмеження CHECK, які дозволяють зберігати лише значення 0 або 1.
+    Ці обмеження перевіряються безпосередньо базою даних SQLite.
