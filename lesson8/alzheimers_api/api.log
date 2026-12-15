@@ -1,0 +1,129 @@
+2026-12-12 20:39:30,836 - INFO - Created patient with ID 2001
+2026-12-12 20:40:17,805 - INFO - Updated patient with ID 2001
+2026-12-12 20:40:27,471 - INFO - Deleted patient with ID 2001
+2026-12-12 20:42:14,335 - INFO - Retrieved all patients
+2026-12-12 20:44:14,408 - WARNING - Patient with ID 9999 not found
+2026-12-12 20:46:35,875 - WARNING - Patient with ID 1001 already exists
+2026-12-12 21:02:13,630 - INFO - Retrieved all patients
+2026-12-12 21:02:35,938 - INFO - Retrieved all patients
+2026-12-12 21:02:37,906 - INFO - Retrieved all patients
+2026-12-12 21:02:39,376 - INFO - Retrieved all patients
+2026-12-12 21:02:41,204 - INFO - Retrieved all patients
+2026-12-12 21:02:43,834 - INFO - Retrieved all patients
+2026-12-12 21:02:46,100 - INFO - Retrieved all patients
+2026-12-12 21:03:36,110 - INFO - Retrieved all patients
+2026-12-12 21:03:42,649 - INFO - Retrieved all patients
+2026-12-12 21:03:55,928 - INFO - Retrieved all patients
+2026-12-12 21:04:03,136 - INFO - Retrieved all patients
+2026-12-12 21:04:04,736 - INFO - Retrieved all patients
+2026-12-12 21:04:06,718 - INFO - Retrieved all patients
+2026-12-12 21:04:12,547 - INFO - Retrieved all patients
+2026-12-12 21:04:14,401 - INFO - Retrieved all patients
+2026-12-12 21:04:19,931 - INFO - Retrieved all patients
+2026-12-12 21:04:22,294 - INFO - Retrieved all patients
+2026-12-12 21:04:23,960 - INFO - Retrieved all patients
+2026-12-12 21:04:27,881 - INFO - Retrieved all patients
+2026-12-12 21:04:30,592 - INFO - Retrieved all patients
+2026-12-12 21:04:32,637 - INFO - Retrieved all patients
+2026-12-12 21:04:33,856 - INFO - Retrieved all patients
+2026-12-12 21:04:36,809 - INFO - Retrieved all patients
+2026-12-12 21:04:37,041 - INFO - Retrieved all patients
+2026-12-12 21:04:37,218 - INFO - Retrieved all patients
+2026-12-12 21:04:38,940 - INFO - Retrieved all patients
+2026-12-12 21:04:39,824 - INFO - Retrieved all patients
+2026-12-12 21:04:43,522 - INFO - Retrieved all patients
+2026-12-12 21:04:54,004 - INFO - Retrieved all patients
+2026-12-12 21:04:57,726 - INFO - Retrieved all patients
+2026-12-12 21:04:59,680 - INFO - Retrieved all patients
+2026-12-12 21:05:01,591 - INFO - Retrieved all patients
+2026-12-12 21:05:02,803 - INFO - Retrieved all patients
+2026-12-13 11:47:33,292 - WARNING - Validation error: [{'type': 'greater_than_equal', 'loc': ('body', 'Age'), 'msg': 'Input should be greater than or equal to 1', 'input': -5, 'ctx': {'ge': 1}}]
+2026-12-13 11:50:35,338 - INFO - Retrieved all patients
+2026-12-13 11:59:34,921 - INFO - Retrieved all patients
+2026-12-13 11:59:38,008 - INFO - Retrieved all patients
+2026-12-13 12:00:39,669 - INFO - Retrieved all patients
+2026-12-13 12:00:39,733 - INFO - Created patient with ID 2002
+2026-12-13 12:01:03,395 - INFO - Retrieved all patients
+2026-12-13 12:01:05,676 - INFO - Retrieved all patients
+2026-12-13 12:04:47,367 - INFO - Retrieved all patients
+2026-12-13 12:04:50,059 - INFO - Retrieved all patients
+2026-12-13 12:05:08,584 - INFO - Retrieved all patients
+2026-12-13 12:05:15,824 - INFO - Retrieved all patients
+2026-12-13 12:05:15,894 - INFO - Updated patient with ID 2002
+2026-12-13 12:05:22,961 - INFO - Retrieved all patients
+2026-12-13 12:07:16,714 - INFO - Retrieved all patients
+2026-12-13 12:07:23,473 - INFO - Retrieved all patients
+2026-12-13 12:07:24,738 - INFO - Retrieved all patients
+2026-12-13 12:07:24,814 - INFO - Deleted patient with ID 2002
+2026-12-13 12:07:24,912 - INFO - Retrieved all patients
+2026-12-13 12:07:27,626 - INFO - Retrieved all patients
+2026-12-13 12:14:16,332 - INFO - Retrieved all patients
+2026-12-13 12:14:18,877 - INFO - Retrieved all patients
+2026-12-13 12:14:32,610 - INFO - Retrieved all patients
+2026-12-13 12:14:32,678 - INFO - Created patient with ID 2003
+2026-12-13 12:14:32,840 - INFO - Retrieved all patients
+2026-12-13 12:15:42,906 - INFO - Retrieved all patients
+2026-12-13 12:18:10,827 - INFO - Retrieved all patients
+2026-12-13 12:18:17,790 - INFO - Retrieved all patients
+2026-12-13 12:18:17,852 - INFO - Created patient with ID 2004
+2026-12-13 12:18:17,952 - INFO - Retrieved all patients
+2026-12-13 12:23:20,282 - INFO - Retrieved all patients
+2026-12-13 12:23:22,880 - INFO - Retrieved all patients
+2026-12-13 12:23:29,633 - INFO - Retrieved all patients
+2026-12-13 12:23:29,692 - INFO - Created patient with ID 2005
+2026-12-13 12:23:29,792 - INFO - Retrieved all patients
+2026-12-13 12:23:34,211 - INFO - Retrieved all patients
+2026-12-13 12:23:45,061 - INFO - Retrieved all patients
+2026-12-13 12:23:52,850 - INFO - Retrieved all patients
+2026-12-13 12:23:58,142 - INFO - Retrieved all patients
+2026-12-13 12:23:58,218 - INFO - Updated patient with ID 2004
+2026-12-13 12:23:58,320 - INFO - Retrieved all patients
+2026-12-13 12:24:08,195 - INFO - Retrieved all patients
+2026-12-13 12:24:08,264 - INFO - Updated patient with ID 2004
+2026-12-13 12:24:08,361 - INFO - Retrieved all patients
+2026-12-13 12:24:14,301 - INFO - Retrieved all patients
+2026-12-13 12:24:14,891 - INFO - Retrieved all patients
+2026-12-13 12:24:14,967 - INFO - Deleted patient with ID 2005
+2026-12-13 12:24:15,066 - INFO - Retrieved all patients
+2026-12-13 12:28:29,319 - INFO - Retrieved all patients
+2026-12-13 12:28:35,329 - INFO - Retrieved all patients
+2026-12-13 12:28:40,332 - INFO - Retrieved all patients
+2026-12-13 12:28:46,360 - INFO - Retrieved all patients
+2026-12-13 12:28:46,450 - INFO - Updated patient with ID 2004
+2026-12-13 12:28:46,544 - INFO - Retrieved all patients
+2026-12-13 12:28:51,243 - INFO - Retrieved all patients
+2026-12-13 12:28:52,457 - INFO - Retrieved all patients
+2026-12-13 12:28:52,548 - INFO - Deleted patient with ID 2004
+2026-12-13 12:28:52,647 - INFO - Retrieved all patients
+2026-12-13 12:28:55,227 - INFO - Retrieved all patients
+2026-12-13 12:32:33,877 - INFO - Created patient with ID 3001
+2026-12-13 12:40:12,211 - WARNING - Patient with ID 9999 not found
+2026-12-13 12:42:20,144 - WARNING - Validation error: [{'type': 'greater_than_equal', 'loc': ('body', 'Age'), 'msg': 'Input should be greater than or equal to 1', 'input': -5, 'ctx': {'ge': 1}}]
+2026-12-15 11:58:17,830 - INFO - Retrieved all patients
+2026-12-15 11:58:24,087 - INFO - Retrieved all patients
+2026-12-15 11:58:24,739 - INFO - Retrieved all patients
+2026-12-15 11:58:42,489 - INFO - Retrieved all patients
+2026-12-15 11:58:50,185 - INFO - Retrieved all patients
+2026-12-15 11:58:50,790 - INFO - Retrieved all patients
+2026-12-15 11:58:50,836 - INFO - Deleted patient with ID 2003
+2026-12-15 11:58:50,900 - INFO - Retrieved all patients
+2026-12-15 11:58:55,756 - INFO - Retrieved all patients
+2026-12-15 11:58:55,815 - INFO - Deleted patient with ID 1001
+2026-12-15 11:58:55,922 - INFO - Retrieved all patients
+2026-12-15 11:59:11,355 - INFO - Retrieved all patients
+2026-12-15 11:59:13,364 - INFO - Retrieved all patients
+2026-12-15 11:59:22,377 - INFO - Retrieved all patients
+2026-12-15 11:59:28,705 - INFO - Retrieved all patients
+2026-12-15 11:59:29,445 - INFO - Retrieved all patients
+2026-12-15 11:59:29,501 - INFO - Deleted patient with ID 3001
+2026-12-15 11:59:29,616 - INFO - Retrieved all patients
+2026-12-15 11:59:31,700 - INFO - Retrieved all patients
+2026-12-15 12:01:47,949 - INFO - Retrieved all patients
+2026-12-15 12:02:13,236 - INFO - Retrieved all patients
+2026-12-15 12:02:13,289 - INFO - Created patient with ID 1001
+2026-12-15 12:02:13,384 - INFO - Retrieved all patients
+2026-12-15 12:02:18,924 - INFO - Retrieved all patients
+2026-12-15 12:02:22,406 - INFO - Retrieved all patients
+2026-12-15 12:02:25,928 - INFO - Retrieved all patients
+2026-12-15 12:04:37,172 - INFO - Retrieved all patients
+2026-12-15 12:04:38,942 - INFO - Retrieved all patients
