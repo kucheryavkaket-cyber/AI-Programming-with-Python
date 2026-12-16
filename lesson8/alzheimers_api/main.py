@@ -53,6 +53,16 @@ class PatientUpdate(BaseModel):
     PhysicalActivity: int = Field(ge=0)
     SleepQuality: int = Field(ge=0, le=10)
 
+class PatientPatch(BaseModel):
+    Age: int | None = Field(default=None, ge=1, le=120)
+    BMI: float | None = Field(default=None, gt=0, le=100)
+    MMSE: float | None = Field(default=None, ge=0, le=30)
+    Diagnosis: int | None = Field(default=None, ge=0, le=1)
+    Gender: int | None = Field(default=None, ge=0, le=1)
+    Smoking: int | None = Field(default=None, ge=0, le=1)
+    PhysicalActivity: int | None = Field(default=None, ge=0)
+    SleepQuality: int | None = Field(default=None, ge=0, le=10)
+
 app = FastAPI(title="Alzheimer's Disease API")
 
 @app.exception_handler(RequestValidationError)
@@ -161,6 +171,7 @@ def update_patient(
     existing_patient = cursor.fetchone()
 
     if existing_patient is None:
+        logging.warning("Patient with ID %s not found for update", patient_id)
         raise HTTPException(
             status_code=404,
             detail="Patient not found"
@@ -193,6 +204,73 @@ def update_patient(
         "PatientID": patient_id
     }
 
+
+@app.patch("/api/patients/{patient_id}")
+def patch_patient(
+    patient_id: int,
+    patient: PatientPatch,
+    conn = Depends(get_db)
+):
+    update_data = patient.model_dump(exclude_unset=True)
+
+    if not update_data:
+        logging.warning(
+            "No fields provided for patient ID %s",
+            patient_id
+        )
+        raise HTTPException(
+            status_code=400,
+            detail="No fields provided for update"
+        )
+
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT PatientID FROM patients WHERE PatientID = ?",
+        (patient_id,)
+    )
+    existing_patient = cursor.fetchone()
+
+    if existing_patient is None:
+        logging.warning(
+            "Patient with ID %s not found for partial update",
+            patient_id
+        )
+        raise HTTPException(
+            status_code=404,
+            detail="Patient not found"
+        )
+
+    set_clause = ", ".join(
+        f"{field} = ?" for field in update_data
+    )
+
+    values = list(update_data.values())
+    values.append(patient_id)
+
+    cursor.execute(
+        f"""
+        UPDATE patients
+        SET {set_clause}
+        WHERE PatientID = ?
+        """,
+        values
+    )
+
+    conn.commit()
+
+    logging.info(
+        "Partially updated patient with ID %s. Updated fields: %s",
+        patient_id,
+        ", ".join(update_data.keys())
+    )
+
+    return {
+        "message": "Patient partially updated successfully",
+        "PatientID": patient_id,
+        "updated_fields": list(update_data.keys())
+    }
+
+
 @app.delete("/api/patients/{patient_id}", status_code=204)
 def delete_patient(patient_id: int, conn = Depends(get_db)):
     cursor = conn.cursor()
@@ -203,6 +281,7 @@ def delete_patient(patient_id: int, conn = Depends(get_db)):
     existing_patient = cursor.fetchone()
 
     if existing_patient is None:
+        logging.warning("Patient with ID %s not found for deletion", patient_id)
         raise HTTPException(
             status_code=404,
             detail="Patient not found"

@@ -127,3 +127,11 @@
 2026-12-15 12:02:25,928 - INFO - Retrieved all patients
 2026-12-15 12:04:37,172 - INFO - Retrieved all patients
 2026-12-15 12:04:38,942 - INFO - Retrieved all patients
+2026-12-16 12:20:11,767 - INFO - Retrieved all patients
+2026-12-16 12:22:40,497 - INFO - Created patient with ID 4001
+2026-12-16 12:23:13,751 - WARNING - Patient with ID 4001 already exists
+2026-12-16 12:23:44,344 - INFO - Deleted patient with ID 4001
+2026-12-16 12:58:19,206 - WARNING - Patient with ID 9999 not found for update
+2026-12-16 12:59:09,837 - WARNING - Patient with ID 9999 not found for deletion
+2026-12-16 13:17:32,340 - INFO - Partially updated patient with ID 1001. Updated fields: Age
+2026-12-16 13:23:24,715 - WARNING - No fields provided for patient ID 1001
