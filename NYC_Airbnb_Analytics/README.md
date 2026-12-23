@@ -60,8 +60,8 @@ NYC_Airbnb_Analytics/
 ### 1. Клонування репозиторію
 
 ```bash
-git clone <посилання-на-репозиторій>
-cd NYC_Airbnb_Analytics
+git clone https://github.com/kucheryavkaket-cyber/AI-Programming-with-Python.git
+cd AI-Programming-with-Python/NYC_Airbnb_Analytics
 ```
 
 ### 2. Створення віртуального середовища
