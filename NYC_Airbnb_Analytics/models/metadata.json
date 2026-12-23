@@ -1,0 +1,26 @@
+{
+    "model": "Ridge Regression",
+    "best_parameters": {
+        "model__alpha": 100
+    },
+    "features": [
+        "neighbourhood_group",
+        "neighbourhood",
+        "latitude",
+        "longitude",
+        "room_type",
+        "minimum_nights",
+        "number_of_reviews",
+        "reviews_per_month",
+        "calculated_host_listings_count",
+        "availability_365"
+    ],
+    "target": "price",
+    "metrics": {
+        "MAE": 70.0999646081053,
+        "RMSE": 185.57293685392727,
+        "R2": 0.13984017828452466
+    },
+    "dataset": "NYC Airbnb Open Data 2019",
+    "description": "Прогноз ціни оренди житла за ніч у доларах США на основі характеристик оголошення."
+}
